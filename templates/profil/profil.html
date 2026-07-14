@@ -1,0 +1,126 @@
+{% extends "layouts/layout.html" %} {% set title = "Profil" %} {% block content
+%}
+
+<div class="card shadow-sm border-0">
+  <div class="card-header">
+    <h5 class="mb-0">
+      <i class="bi bi-person-circle me-2"></i>
+
+      Profil Pengguna
+    </h5>
+  </div>
+
+  <div class="card-body form-container">
+    <form method="POST">
+      {% if session["role"] == "mahasiswa" %}
+
+      <div class="mb-3">
+        <label class="form-label"> NIM </label>
+
+        <input
+          type="text"
+          class="form-control"
+          value="{{ mahasiswa.nim }}"
+          readonly
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> Nama </label>
+
+        <input
+          type="text"
+          class="form-control"
+          name="nama"
+          value="{{ mahasiswa.nama }}"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> Program Studi </label>
+
+        <input
+          type="text"
+          class="form-control"
+          name="prodi"
+          value="{{ mahasiswa.prodi }}"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> Kelas </label>
+
+        <input
+          type="text"
+          class="form-control"
+          name="kelas"
+          value="{{ mahasiswa.kelas }}"
+          required
+        />
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label"> Email </label>
+
+        <input
+          type="email"
+          class="form-control"
+          name="email"
+          value="{{ mahasiswa.email }}"
+          required
+        />
+      </div>
+
+      {% else %}
+
+      <div class="mb-3">
+        <label class="form-label"> NIDN </label>
+
+        <input
+          type="text"
+          class="form-control"
+          value="{{ dosen.nidn }}"
+          readonly
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> Nama </label>
+
+        <input
+          type="text"
+          class="form-control"
+          name="nama"
+          value="{{ dosen.nama }}"
+          required
+        />
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label"> Email </label>
+
+        <input
+          type="email"
+          class="form-control"
+          name="email"
+          value="{{ dosen.email }}"
+          required
+        />
+      </div>
+
+      {% endif %}
+
+      <div class="form-action">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-save me-1"></i>
+
+          Simpan Perubahan
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

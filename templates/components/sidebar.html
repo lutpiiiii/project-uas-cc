@@ -1,0 +1,107 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h4>
+      <i class="bi bi-cloud"></i>
+      Assignment System
+    </h4>
+  </div>
+
+  <div class="sidebar-user">
+    <h6>{{ session["nama"] }}</h6>
+
+    <small>{{ session["nomor_induk"] }}</small>
+  </div>
+
+  <ul class="sidebar-menu">
+    {% if session["role"] == "mahasiswa" %}
+
+    <li>
+      <a
+        href="{{ url_for('mahasiswa.dashboard') }}"
+        class="{% if request.endpoint == 'mahasiswa.dashboard' %}active{% endif %}"
+      >
+        <i class="bi bi-house-door"></i>
+
+        Dashboard
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="{{ url_for('mahasiswa.upload') }}"
+        class="{% if request.endpoint == 'mahasiswa.upload' %}active{% endif %}"
+      >
+        <i class="bi bi-cloud-upload"></i>
+
+        Upload Tugas
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="{{ url_for('mahasiswa.nilai') }}"
+        class="{% if request.endpoint == 'mahasiswa.nilai' %}active{% endif %}"
+      >
+        <i class="bi bi-bar-chart"></i>
+
+        Lihat Nilai
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="{{ url_for('mahasiswa.profil') }}"
+        class="{% if request.endpoint == 'mahasiswa.profil' %}active{% endif %}"
+      >
+        <i class="bi bi-person"></i>
+
+        Profil
+      </a>
+    </li>
+
+    {% else %}
+
+    <li>
+      <a
+        href="{{ url_for('dosen.dashboard') }}"
+        class="{% if request.endpoint == 'dosen.dashboard' %}active{% endif %}"
+      >
+        <i class="bi bi-house-door"></i>
+
+        Dashboard
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="{{ url_for('dosen.tugas') }}"
+        class="{% if request.endpoint == 'dosen.tugas' %}active{% endif %}"
+      >
+        <i class="bi bi-folder"></i>
+
+        Kelola Tugas
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="{{ url_for('dosen.profil') }}"
+        class="{% if request.endpoint == 'dosen.profil' %}active{% endif %}"
+      >
+        <i class="bi bi-person"></i>
+
+        Profil
+      </a>
+    </li>
+
+    {% endif %}
+
+    <li class="mt-auto">
+      <a href="{{ url_for('auth.logout') }}">
+        <i class="bi bi-box-arrow-right"></i>
+
+        Logout
+      </a>
+    </li>
+  </ul>
+</aside>

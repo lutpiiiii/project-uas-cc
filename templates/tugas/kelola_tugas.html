@@ -1,0 +1,97 @@
+{% extends "layouts/layout.html" %} {% set title = "Kelola Tugas" %} {% block
+content %}
+
+<div class="card shadow-sm border-0 dashboard-card">
+  <div class="card-header">
+    <h5 class="mb-0">
+      <i class="bi bi-folder2-open me-2"></i>
+
+      Daftar Tugas Mahasiswa
+    </h5>
+  </div>
+
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th width="5%">No</th>
+            <th>Mahasiswa</th>
+            <th>Mata Kuliah</th>
+            <th>Judul Tugas</th>
+            <th>Status</th>
+            <th>Tanggal Upload</th>
+            <th width="18%">Aksi</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% if daftar_tugas %} {% for tugas in daftar_tugas %}
+
+          <tr>
+            <td>{{ loop.index }}</td>
+
+            <td>{{ tugas.nama_mahasiswa }}</td>
+
+            <td>{{ tugas.nama_mk }}</td>
+
+            <td>{{ tugas.judul_tugas }}</td>
+
+            <td>
+              {% if tugas.status == "Sudah Dinilai" %}
+
+              <span class="badge bg-success"> Sudah Dinilai </span>
+
+              {% else %}
+
+              <span class="badge bg-warning text-dark"> Belum Dinilai </span>
+
+              {% endif %}
+            </td>
+
+            <td>{{ tugas.tanggal_upload | tanggal }}</td>
+
+            <td>
+              <div class="table-action">
+                <a
+                  href="{{ url_for('dosen.download', id_tugas=tugas.id) }}"
+                  class="btn btn-success btn-sm"
+                >
+                  <i class="bi bi-download"></i>
+                </a>
+
+                <a
+                  href="{{ url_for('dosen.penilaian', id_tugas=tugas.id) }}"
+                  class="btn btn-primary btn-sm"
+                >
+                  <i class="bi bi-pencil-square"></i>
+
+                  {% if tugas.status == "Sudah Dinilai" %} Edit {% else %} Nilai
+                  {% endif %}
+                </a>
+              </div>
+            </td>
+          </tr>
+
+          {% endfor %} {% else %}
+
+          <tr>
+            <td colspan="7">
+              <div class="table-empty">
+                <i class="bi bi-inbox"></i>
+
+                <h5>Belum Ada Data</h5>
+
+                <p>Belum ada tugas yang dikumpulkan mahasiswa.</p>
+              </div>
+            </td>
+          </tr>
+
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

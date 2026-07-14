@@ -1,0 +1,84 @@
+/* NAVBAR */
+.navbar-custom {
+  height: 70px;
+  background: #ffffff;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+}
+
+/* LEFT */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #212529;
+}
+
+/* BUTTON SIDEBAR */
+.btn-toggle {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background: #f3f4f6;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-toggle:hover {
+  background: #e5e7eb;
+}
+
+.btn-toggle i {
+  font-size: 20px;
+  color: #495057;
+}
+
+/* RIGHT */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* USER INFO */
+.user-info {
+  text-align: right;
+}
+
+.user-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.user-role {
+  color: #6c757d;
+  font-size: 13px;
+}
+
+/* AVATAR */
+.user-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.user-avatar i {
+  font-size: 28px;
+  color: #6c757d;
+}

@@ -1,0 +1,24 @@
+<nav class="navbar-custom">
+  <div class="navbar-left">
+    <button class="btn-toggle" id="sidebarToggle">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <h5 class="page-title">{{ title }}</h5>
+  </div>
+
+  <div class="navbar-right">
+    <div class="user-info">
+      <span class="user-name"> {{ session["nama"] }} </span>
+
+      <span class="user-role">
+        {% if session["role"] == "mahasiswa" %} Mahasiswa {% else %} Dosen {%
+        endif %}
+      </span>
+    </div>
+
+    <div class="user-avatar">
+      <i class="bi bi-person-circle"></i>
+    </div>
+  </div>
+</nav>

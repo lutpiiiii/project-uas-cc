@@ -1,0 +1,85 @@
+{% extends "layouts/layout.html" %} {% set title = "Lihat Nilai" %} {% block
+content %}
+
+<div class="card shadow-sm border-0">
+  <div class="card-header">
+    <h5 class="mb-0">
+      <i class="bi bi-bar-chart-line me-2"></i>
+
+      Daftar Nilai
+    </h5>
+  </div>
+
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Mata Kuliah</th>
+            <th>Judul Tugas</th>
+            <th>Nilai</th>
+            <th>Komentar</th>
+            <th>Tanggal Dinilai</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% if daftar_nilai %} {% for nilai in daftar_nilai %}
+
+          <tr>
+            <td>{{ loop.index }}</td>
+
+            <td>{{ nilai.nama_mk }}</td>
+
+            <td>{{ nilai.judul_tugas }}</td>
+
+            <td>
+              {% if nilai.nilai >= 85 %}
+
+              <span class="badge bg-success"> {{ nilai.nilai }} </span>
+
+              {% elif nilai.nilai >= 70 %}
+
+              <span class="badge bg-primary"> {{ nilai.nilai }} </span>
+
+              {% elif nilai.nilai >= 60 %}
+
+              <span class="badge bg-warning text-dark">
+                {{ nilai.nilai }}
+              </span>
+
+              {% else %}
+
+              <span class="badge bg-danger"> {{ nilai.nilai }} </span>
+
+              {% endif %}
+            </td>
+
+            <td>{{ nilai.komentar or "-" }}</td>
+
+            <td>{{ nilai.tanggal_nilai | tanggal }}</td>
+          </tr>
+
+          {% endfor %} {% else %}
+
+          <tr>
+            <td colspan="6">
+              <div class="table-empty">
+                <i class="bi bi-clipboard-x"></i>
+
+                <h5>Belum Ada Nilai</h5>
+
+                <p>Tugas Anda belum dinilai oleh dosen.</p>
+              </div>
+            </td>
+          </tr>
+
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

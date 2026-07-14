@@ -1,0 +1,65 @@
+/* TABLE */
+.table {
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+/* TABLE HEADER */
+.table thead th {
+  background-color: #f8f9fa;
+  color: #495057;
+  font-weight: 600;
+  border-bottom: 2px solid #e9ecef;
+  padding: 14px;
+  white-space: nowrap;
+}
+
+/* TABLE BODY */
+.table tbody td {
+  padding: 14px;
+  vertical-align: middle;
+  border-color: #f1f3f5;
+}
+
+/* HOVER */
+.table-hover tbody tr:hover {
+  background-color: #f8f9fc;
+}
+
+/* BADGE */
+.badge {
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* BUTTON ACTION */
+.table-action {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.table-action .btn {
+  min-width: 90px;
+}
+
+/* EMPTY DATA */
+.table-empty {
+  text-align: center;
+  padding: 40px;
+  color: #6c757d;
+}
+
+.table-empty i {
+  display: block;
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+/* RESPONSIVE TABLE */
+.table-responsive {
+  border-radius: 10px;
+  overflow: hidden;
+}

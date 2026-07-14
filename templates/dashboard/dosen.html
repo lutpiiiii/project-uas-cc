@@ -1,0 +1,39 @@
+{% extends "layouts/layout.html" %} {% set title="Dashboard" %} {% block content
+%}
+
+<div class="dashboard-header">
+  <h3>Selamat Datang, {{ session["nama"] }}</h3>
+
+  <p>Berikut ringkasan tugas mahasiswa.</p>
+</div>
+
+<div class="row">
+  {% with title="Total Tugas", value=total_tugas, icon="bi-folder" %} {% include
+  "components/statistic_card.html" %} {% endwith %} {% with title="Sudah
+  Dinilai", value=total_sudah, icon="bi-check-circle" %} {% include
+  "components/statistic_card.html" %} {% endwith %} {% with title="Belum
+  Dinilai", value=total_belum, icon="bi-clock-history" %} {% include
+  "components/statistic_card.html" %} {% endwith %}
+</div>
+
+<div class="card shadow-sm border-0 dashboard-card">
+  <div class="card-header">
+    <h5 class="mb-0">
+      <i class="bi bi-folder2-open me-2"></i>
+
+      Daftar Tugas Mahasiswa
+    </h5>
+  </div>
+
+  <div class="card-body">
+    <div class="text-center py-5">
+      <a href="{{ url_for('dosen.tugas') }}" class="btn btn-primary">
+        <i class="bi bi-folder2-open me-2"></i>
+
+        Kelola Tugas
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

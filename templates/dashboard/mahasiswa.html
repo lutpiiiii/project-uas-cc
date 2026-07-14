@@ -1,0 +1,81 @@
+{% extends "layouts/layout.html" %} {% set title="Dashboard" %} {% block content
+%}
+
+<div class="dashboard-header">
+  <h3>Selamat Datang, {{ session["nama"] }}</h3>
+
+  <p>Berikut ringkasan aktivitas pengumpulan tugas Anda.</p>
+</div>
+
+<div class="row">
+  {% with title="Total Upload", value=total_upload, icon="bi-cloud-upload" %} {%
+  include "components/statistic_card.html" %} {% endwith %} {% with title="Sudah
+  Dinilai", value=total_sudah, icon="bi-check-circle" %} {% include
+  "components/statistic_card.html" %} {% endwith %} {% with title="Belum
+  Dinilai", value=total_belum, icon="bi-clock-history" %} {% include
+  "components/statistic_card.html" %} {% endwith %}
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-header">
+    <h5 class="mb-0">Riwayat Upload</h5>
+  </div>
+
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>No</th>
+
+            <th>Mata Kuliah</th>
+
+            <th>Judul</th>
+
+            <th>Status</th>
+
+            <th>Upload</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% if daftar_tugas %} {% for tugas in daftar_tugas %}
+
+          <tr>
+            <td>{{ loop.index }}</td>
+
+            <td>{{ tugas.nama_mk }}</td>
+
+            <td>{{ tugas.judul_tugas }}</td>
+
+            <td>
+              {% if tugas.status=="Sudah Dinilai" %}
+
+              <span class="badge bg-success"> Sudah Dinilai </span>
+
+              {% else %}
+
+              <span class="badge bg-warning text-dark"> Belum Dinilai </span>
+
+              {% endif %}
+            </td>
+
+            <td>{{ tugas.tanggal_upload|tanggal }}</td>
+          </tr>
+
+          {% endfor %} {% else %}
+
+          <tr>
+            <td colspan="5" class="text-center">
+              Belum ada tugas yang diupload.
+            </td>
+          </tr>
+
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,77 @@
+/* FORM CONTAINER */
+.form-container {
+  max-width: 800px;
+  margin: auto;
+}
+
+/* LABEL */
+.form-label {
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 8px;
+}
+
+/* INPUT */
+.form-control,
+.form-select,
+textarea {
+  border: 1px solid #ced4da;
+  border-radius: 10px;
+  padding: 12px 15px;
+  transition: 0.3s;
+  box-shadow: none;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 0.15rem rgba(79, 70, 229, 0.15);
+}
+
+/* FILE INPUT */
+input[type="file"] {
+  padding: 10px;
+}
+
+input[type="file"]::file-selector-button {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: #4338ca;
+}
+
+/* TEXTAREA */
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* BUTTON */
+.form-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.form-action .btn {
+  min-width: 150px;
+}
+
+/* SMALL TEXT */
+.form-text {
+  color: #6c757d;
+  font-size: 13px;
+}
+
+/* READONLY */
+.form-control[readonly] {
+  background: #f8f9fa;
+}

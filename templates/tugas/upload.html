@@ -1,0 +1,75 @@
+{% extends "layouts/layout.html" %} {% set title = "Upload Tugas" %} {% block
+content %}
+
+<div class="card shadow-sm border-0">
+  <div class="card-header">
+    <h5 class="mb-0">
+      <i class="bi bi-cloud-upload me-2"></i>
+
+      Upload Tugas
+    </h5>
+  </div>
+
+  <div class="card-body form-container">
+    <form method="POST" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label class="form-label"> Mata Kuliah </label>
+
+        <select name="mata_kuliah_id" class="form-select" required>
+          <option value="">-- Pilih Mata Kuliah --</option>
+
+          {% for mk in mata_kuliah %}
+
+          <option value="{{ mk.id }}">
+            {{ mk.kode_mk }} - {{ mk.nama_mk }}
+          </option>
+
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> Judul Tugas </label>
+
+        <input
+          type="text"
+          class="form-control"
+          name="judul_tugas"
+          maxlength="150"
+          required
+        />
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label"> File Tugas </label>
+
+        <input type="file" class="form-control" name="file" required />
+
+        <small class="form-text">
+          Format: PDF, DOC, DOCX, ZIP, RAR. Maksimal ukuran file 10 MB.
+        </small>
+      </div>
+
+      <div class="form-action">
+        <a
+          href="{{ url_for('mahasiswa.dashboard') }}"
+          class="btn btn-secondary"
+        >
+          Kembali
+        </a>
+
+        <button type="submit" class="btn btn-primary ms-2">
+          <i class="bi bi-cloud-upload me-1"></i>
+
+          Upload Tugas
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %} {% block scripts %}
+
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+{% endblock %}
